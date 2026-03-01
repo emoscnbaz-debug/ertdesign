@@ -1,0 +1,92 @@
+/* shared admin panel stylesheet with animations and improved look */
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background:#f9fafb; /* biraz daha açık */
+    color:#2c2c2c;
+    animation:fadeIn 0.8s ease-out;
+    transition:background 0.6s,color 0.6s;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+header{
+    background:linear-gradient(135deg,#4b79a1,#283e51);
+    color:#fff;
+    padding:16px 24px;
+}
+header h1{margin:0;font-size:1.5rem}
+nav{margin-top:12px}
+nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+nav a{
+    color:#cfd8e3;text-decoration:none;font-weight:500;
+    padding:8px 12px;border-radius:4px;
+    transition:background .3s,transform .2s
+}
+nav a:hover{background:rgba(255,255,255,0.2);transform:translateY(-2px)}
+
+.container{
+    max-width:1000px;
+    margin:40px auto;
+    padding:24px;
+    background:#fff;
+    border-radius:8px;
+    box-shadow:0 10px 20px rgba(0,0,0,.1);
+    animation:cardPop 0.5s ease-out;
+}
+@keyframes cardPop{
+    from{opacity:0;transform:scale(0.95)}
+    to{opacity:1;transform:scale(1)}
+}
+
+button,.btn{
+    display:inline-block;
+    padding:10px 16px;
+    background:#6c8ebf; /* daha yumuşak mavi */
+    color:#fff;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+    transition:background .4s,transform .3s,box-shadow .3s;
+}
+button:hover,.btn:hover{
+    background:#283e51;
+    transform:translateY(-1px);
+    box-shadow:0 4px 10px rgba(0,0,0,.15);
+}
+
+input,textarea{
+    width:100%;padding:8px;margin-bottom:12px;
+    border:1px solid #d1d5db;/* hafif gri */
+    border-radius:4px;
+    transition:border-color .4s
+}
+input:focus,textarea:focus{border-color:#4b79a1;outline:none}
+
+table{width:100%;border-collapse:collapse;margin-top:24px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #ddd}
+th{background:#4b79a1;color:#fff}
+tr:hover{background:#f1f3f8}
+
+/* gallery grid item hover */
+.gallery-item{transition:transform .3s,box-shadow .3s}
+.gallery-item:hover{transform:translateY(-4px);box-shadow:0 6px 15px rgba(0,0,0,.1)}
+
+.success{color:green;margin-bottom:12px}
+.error{color:red;margin-bottom:12px}
+
+/* small helpers */
+.back-btn{display:inline-block;background:#6c757d;color:#fff;padding:8px 12px;border:none;cursor:pointer;text-decoration:none;border-radius:4px;transition:background .3s}
+.back-btn:hover{background:#5a6268}
+
+/* login box specific */
+.login-box{max-width:400px;margin:80px auto;padding:32px;background:#fff;border-radius:8px;box-shadow:0 8px 16px rgba(0,0,0,.1)}
+
+/* fade toggle for messages */
+.fade-toggle{transition:opacity .4s,max-height .4s;overflow:hidden;}
+.fade-toggle.hidden{opacity:0;max-height:0}
+.fade-toggle.visible{opacity:1;max-height:500px}
